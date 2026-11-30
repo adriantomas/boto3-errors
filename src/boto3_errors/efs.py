@@ -51,9 +51,9 @@ class AccessPointNotFound(EFSError):
 
 
 class AvailabilityZonesMismatch(EFSError):
-    """Returned if the Availability Zone that was specified for a mount target is different
-    from the Availability Zone that was specified for One Zone storage. For more
-    information, see Regional and One Zone storage redundancy.
+    """Returned if the Availability Zone that was specified for the mount target is
+    different from the file system's Availability Zone. For more information, see
+    Regional and One Zone storage redundancy.
     """
 
     _ERROR_CODE = "AvailabilityZonesMismatch"
@@ -204,8 +204,8 @@ class InvalidPolicyException(EFSError):
 
 
 class IpAddressInUse(EFSError):
-    """Returned if the request specified an `IpAddress` that is already in use in the
-    subnet.
+    """Returned if the request specified an IP address (`IpAddress` or `Ipv6Address`) that
+    is already in use in the subnet.
     """
 
     _ERROR_CODE = "IpAddressInUse"
@@ -255,8 +255,8 @@ class NetworkInterfaceLimitExceeded(EFSError):
 
 
 class NoFreeAddressesInSubnet(EFSError):
-    """Returned if `IpAddress` was not specified in the request and there are no free IP
-    addresses in the subnet.
+    """Returned no `IpAddress` or `Ipv6Address` was provided in the request and there are
+    no free IP addresses in the specified subnet.
     """
 
     _ERROR_CODE = "NoFreeAddressesInSubnet"
@@ -267,7 +267,12 @@ class NoFreeAddressesInSubnet(EFSError):
 
 
 class PolicyNotFound(EFSError):
-    """Returned if `no backup` is specified for a One Zone EFS file system."""
+    """Returned if the specified IAM policy or resource policy cannot be located or
+    accessed. Depending on the action being performed, the error may also be returned if
+    the default file system policy is in effect for the EFS file system or if no backup
+    policy is specified.
+    """
+
     _ERROR_CODE = "PolicyNotFound"
 
     @property

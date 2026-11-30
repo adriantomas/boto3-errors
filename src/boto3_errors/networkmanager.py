@@ -41,6 +41,14 @@ class CoreNetworkPolicyException(NetworkManagerError):
         return self.response.get("Errors")
 
 
+class DryRunOperation(NetworkManagerError):
+    """You have the required permissions. You specified the `DryRun` parameter, so the
+    request didn't run.
+    """
+
+    _ERROR_CODE = "DryRunOperation"
+
+
 class InternalServerException(NetworkManagerError):
     """The request has failed due to an internal error."""
     _ERROR_CODE = "InternalServerException"
@@ -125,6 +133,7 @@ EXCEPTIONS: dict[str, type[NetworkManagerError]] = {
     "AccessDeniedException": AccessDeniedException,
     "ConflictException": ConflictException,
     "CoreNetworkPolicyException": CoreNetworkPolicyException,
+    "DryRunOperation": DryRunOperation,
     "InternalServerException": InternalServerException,
     "ResourceNotFoundException": ResourceNotFoundException,
     "ServiceQuotaExceededException": ServiceQuotaExceededException,
