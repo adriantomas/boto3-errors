@@ -76,7 +76,8 @@ class InvalidAnnotationName(S3Error):
 
 
 class InvalidObjectState(S3Error):
-    """Object is archived and inaccessible until restored.
+    """Object is archived and inaccessible until restored. Use `GetObject` to retrieve once
+    restored.
 
     If the object you are retrieving is stored in the S3 Glacier Flexible Retrieval
     storage class, the S3 Glacier Deep Archive storage class, the S3 Intelligent-Tiering
@@ -131,8 +132,19 @@ class NoSuchKey(S3Error):
     _ERROR_CODE = "NoSuchKey"
 
 
+class NoSuchPart(S3Error):
+    """The specified multipart upload part does not exist. Either the part has not been
+    uploaded, or the part number exceeds the number of parts in the completed object.
+    """
+
+    _ERROR_CODE = "NoSuchPart"
+
+
 class NoSuchUpload(S3Error):
-    """The specified multipart upload does not exist."""
+    """The specified multipart upload does not exist. The upload ID might be invalid, or
+    the multipart upload might have been aborted or completed.
+    """
+
     _ERROR_CODE = "NoSuchUpload"
 
 
@@ -179,6 +191,7 @@ EXCEPTIONS: dict[str, type[S3Error]] = {
     "NoSuchAnnotation": NoSuchAnnotation,
     "NoSuchBucket": NoSuchBucket,
     "NoSuchKey": NoSuchKey,
+    "NoSuchPart": NoSuchPart,
     "NoSuchUpload": NoSuchUpload,
     "ObjectAlreadyInActiveTierError": ObjectAlreadyInActiveTierError,
     "ObjectNotInActiveTierError": ObjectNotInActiveTierError,

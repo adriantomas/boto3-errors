@@ -24,8 +24,19 @@ class ComputeNotCompatibleException(WorkSpacesError):
 
 
 class ConflictException(WorkSpacesError):
-    """The `TargetAccountId` is already linked or invited."""
+    """The request conflicts with the current state of a resource, for example because a
+    name is already in use or the resource is still in use. Resolve the conflict, and
+    then retry your request.
+    """
+
     _ERROR_CODE = "ConflictException"
+
+    @property
+    def resource_id(self) -> str | None:
+        """The identifier of the existing resource that the request conflicts with. This
+        field is present only when known.
+        """
+        return self.response.get("ResourceId")
 
 
 class IncompatibleApplicationsException(WorkSpacesError):
@@ -34,7 +45,7 @@ class IncompatibleApplicationsException(WorkSpacesError):
 
 
 class InternalServerException(WorkSpacesError):
-    """Unexpected server error occured."""
+    """An unexpected server error occurred. Retry your request."""
     _ERROR_CODE = "InternalServerException"
 
 
@@ -76,6 +87,16 @@ class OperationNotSupportedException(WorkSpacesError):
         return self.response.get("reason")
 
 
+class PolicyApplyFailedException(WorkSpacesError):
+    """The service associated the enforced policy, but it couldn't apply it: the WorkSpace
+    or its agent rejected it, or the service couldn't deliver it to the WorkSpace. Don't
+    retry. Fix the policy and associate it again. To see why, call
+    `GetAgenticWorkspaceConfiguration`.
+    """
+
+    _ERROR_CODE = "PolicyApplyFailedException"
+
+
 class ResourceAlreadyExistsException(WorkSpacesError):
     """The specified resource already exists."""
     _ERROR_CODE = "ResourceAlreadyExistsException"
@@ -115,6 +136,13 @@ class ResourceNotFoundException(WorkSpacesError):
         """The ID of the resource that could not be found."""
         return self.response.get("ResourceId")
 
+    @property
+    def resource_type(self) -> str | None:
+        """The type of the resource that wasn't found. This field is present only when
+        known.
+        """
+        return self.response.get("ResourceType")
+
 
 class ResourceUnavailableException(WorkSpacesError):
     """The specified resource is not available."""
@@ -124,6 +152,47 @@ class ResourceUnavailableException(WorkSpacesError):
     def resource_id(self) -> str | None:
         """The identifier of the resource that is not available."""
         return self.response.get("ResourceId")
+
+
+class ServiceQuotaExceededException(WorkSpacesError):
+    """The request would exceed a service quota. Request a quota increase or reduce the
+    number of resources in your request.
+    """
+
+    _ERROR_CODE = "ServiceQuotaExceededException"
+
+    @property
+    def quota_code(self) -> str | None:
+        """The code of the quota that would be exceeded. This field is present only when
+        known.
+        """
+        return self.response.get("QuotaCode")
+
+    @property
+    def resource_id(self) -> str | None:
+        """The identifier of the resource whose quota would be exceeded. This field is
+        present only when known.
+        """
+        return self.response.get("ResourceId")
+
+    @property
+    def resource_type(self) -> str | None:
+        """The type of the resource whose quota would be exceeded. This field is present
+        only when known.
+        """
+        return self.response.get("ResourceType")
+
+    @property
+    def service_code(self) -> str | None:
+        """The code of the service that owns the quota. This field is present only when
+        known.
+        """
+        return self.response.get("ServiceCode")
+
+
+class ThrottlingException(WorkSpacesError):
+    """The request was throttled. Retry the request with exponential backoff."""
+    _ERROR_CODE = "ThrottlingException"
 
 
 class UnsupportedNetworkConfigurationException(WorkSpacesError):
@@ -144,8 +213,8 @@ class UnsupportedWorkspaceConfigurationException(WorkSpacesError):
 
 
 class ValidationException(WorkSpacesError):
-    """You either haven't provided a `TargetAccountId` or are using the same value for
-    `TargetAccountId` and `SourceAccountId`.
+    """Your request failed validation. Check the error message for the parameter that isn't
+    valid.
     """
 
     _ERROR_CODE = "ValidationException"
@@ -174,6 +243,7 @@ EXCEPTIONS: dict[str, type[WorkSpacesError]] = {
     "OperatingSystemNotCompatibleException": OperatingSystemNotCompatibleException,
     "OperationInProgressException": OperationInProgressException,
     "OperationNotSupportedException": OperationNotSupportedException,
+    "PolicyApplyFailedException": PolicyApplyFailedException,
     "ResourceAlreadyExistsException": ResourceAlreadyExistsException,
     "ResourceAssociatedException": ResourceAssociatedException,
     "ResourceCreationFailedException": ResourceCreationFailedException,
@@ -181,6 +251,8 @@ EXCEPTIONS: dict[str, type[WorkSpacesError]] = {
     "ResourceLimitExceededException": ResourceLimitExceededException,
     "ResourceNotFoundException": ResourceNotFoundException,
     "ResourceUnavailableException": ResourceUnavailableException,
+    "ServiceQuotaExceededException": ServiceQuotaExceededException,
+    "ThrottlingException": ThrottlingException,
     "UnsupportedNetworkConfigurationException": UnsupportedNetworkConfigurationException,
     "UnsupportedWorkspaceConfigurationException": UnsupportedWorkspaceConfigurationException,
     "ValidationException": ValidationException,

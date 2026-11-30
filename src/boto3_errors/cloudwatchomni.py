@@ -12,6 +12,11 @@ class AccessDeniedException(CloudWatchOmniError):
     """The caller is not authorized to perform this action."""
     _ERROR_CODE = "AccessDeniedException"
 
+    @property
+    def error_code(self) -> str | None:
+        """The error code associated with the access denial. Not always present."""
+        return self.response.get("errorCode")
+
 
 class ConflictException(CloudWatchOmniError):
     """The operation could not be completed because of a conflict with the current state of

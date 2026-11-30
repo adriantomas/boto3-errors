@@ -19,8 +19,9 @@ class BadRequestException(S3TablesError):
 
 
 class ConflictException(S3TablesError):
-    """The request failed because there is a conflict with a previous write. You can retry
-    the request.
+    """The request conflicts with the resource's current state, such as a previous write,
+    an existing table, or a migration that's in progress or already in the requested
+    state. If the conflict is with a concurrent write, you can retry the request.
     """
 
     _ERROR_CODE = "ConflictException"
@@ -50,6 +51,14 @@ class NotFoundException(S3TablesError):
     _ERROR_CODE = "NotFoundException"
 
 
+class ServiceUnavailableException(S3TablesError):
+    """The request failed because the service is temporarily unavailable. Retry your
+    request.
+    """
+
+    _ERROR_CODE = "ServiceUnavailableException"
+
+
 class TooManyRequestsException(S3TablesError):
     """The limit on the number of requests per second was exceeded."""
     _ERROR_CODE = "TooManyRequestsException"
@@ -63,5 +72,6 @@ EXCEPTIONS: dict[str, type[S3TablesError]] = {
     "InternalServerErrorException": InternalServerErrorException,
     "MethodNotAllowedException": MethodNotAllowedException,
     "NotFoundException": NotFoundException,
+    "ServiceUnavailableException": ServiceUnavailableException,
     "TooManyRequestsException": TooManyRequestsException,
 }

@@ -8,6 +8,16 @@ class EMRError(Boto3Error):
     _SERVICE = "emr"
 
 
+class AccessDeniedException(EMRError):
+    """You do not have sufficient permissions to perform this operation."""
+    _ERROR_CODE = "AccessDeniedException"
+
+
+class ConflictException(EMRError):
+    """The request conflicts with the current state of the resource."""
+    _ERROR_CODE = "ConflictException"
+
+
 class InternalServerError(EMRError):
     """Indicates that an error occurred while processing the request and that the request
     was not completed.
@@ -31,8 +41,25 @@ class InvalidRequestException(EMRError):
         return self.response.get("ErrorCode")
 
 
+class ThrottlingException(EMRError):
+    """The request was denied because of request throttling. Retry the request after a
+    delay.
+    """
+
+    _ERROR_CODE = "ThrottlingException"
+
+
+class ValidationException(EMRError):
+    """The request failed because an input parameter is not valid."""
+    _ERROR_CODE = "ValidationException"
+
+
 EXCEPTIONS: dict[str, type[EMRError]] = {
+    "AccessDeniedException": AccessDeniedException,
+    "ConflictException": ConflictException,
     "InternalServerError": InternalServerError,
     "InternalServerException": InternalServerException,
     "InvalidRequestException": InvalidRequestException,
+    "ThrottlingException": ThrottlingException,
+    "ValidationException": ValidationException,
 }
