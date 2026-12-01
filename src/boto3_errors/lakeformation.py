@@ -38,6 +38,26 @@ class ExpiredException(LakeFormationError):
     _ERROR_CODE = "ExpiredException"
 
 
+class FederationSourceException(LakeFormationError):
+    """A generic exception encapsulating exceptions from the federation source that are not
+    actionable by query engines.
+    """
+
+    _ERROR_CODE = "FederationSourceException"
+
+    @property
+    def federation_source_error_code(self) -> str | None:
+        """The error code that the federation source returned, such as
+        `AccessDeniedException` or `ThrottlingException`.
+        """
+        return self.response.get("FederationSourceErrorCode")
+
+
+class FederationSourceRetryableException(LakeFormationError):
+    """The federation source failed. This failure might be temporary. Retry the request."""
+    _ERROR_CODE = "FederationSourceRetryableException"
+
+
 class GlueEncryptionException(LakeFormationError):
     """An encryption operation failed."""
     _ERROR_CODE = "GlueEncryptionException"
@@ -124,6 +144,8 @@ EXCEPTIONS: dict[str, type[LakeFormationError]] = {
     "ConflictException": ConflictException,
     "EntityNotFoundException": EntityNotFoundException,
     "ExpiredException": ExpiredException,
+    "FederationSourceException": FederationSourceException,
+    "FederationSourceRetryableException": FederationSourceRetryableException,
     "GlueEncryptionException": GlueEncryptionException,
     "InternalServiceException": InternalServiceException,
     "InvalidInputException": InvalidInputException,
