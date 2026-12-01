@@ -8,9 +8,54 @@ class ECRPUBLICError(Boto3Error):
     _SERVICE = "ecr-public"
 
 
+class AssociationAlreadyExistsException(ECRPUBLICError):
+    """One of the specified repositories is already associated with another repository. A
+    repository can have only one associated repository. Use `DisassociateRepositories`
+    to remove the existing association, then try again.
+    """
+
+    _ERROR_CODE = "AssociationAlreadyExistsException"
+
+
+class AssociationNotFoundException(ECRPUBLICError):
+    """The specified repositories aren't associated. Check the repository names and types,
+    and use `DescribePremiumRepositories` or `DescribeRepositories` to check the current
+    association.
+    """
+
+    _ERROR_CODE = "AssociationNotFoundException"
+
+
+class ConflictException(ECRPUBLICError):
+    """Another operation is in progress on the same resource. Wait and then retry the
+    request.
+    """
+
+    _ERROR_CODE = "ConflictException"
+
+
+class DeletionNotAllowedException(ECRPUBLICError):
+    """You can't delete this image directly because the premium repository is no longer in
+    the `DRAFT` state. To remove the image, use `SetImageStatus` to deprecate it.
+    """
+
+    _ERROR_CODE = "DeletionNotAllowedException"
+
+
 class EmptyUploadException(ECRPUBLICError):
     """The specified layer upload doesn't contain any layer parts."""
     _ERROR_CODE = "EmptyUploadException"
+
+
+class EntitlementNotFoundException(ECRPUBLICError):
+    """You don't have an active Amazon Web Services Marketplace entitlement for the
+    specified premium repository, the repository doesn't exist, or the repository isn't
+    available yet. Check the registry alias and repository name, and use
+    `DescribeEntitledRepositories` to list the premium repositories that you're entitled
+    to.
+    """
+
+    _ERROR_CODE = "EntitlementNotFoundException"
 
 
 class ImageAlreadyExistsException(ECRPUBLICError):
@@ -30,7 +75,12 @@ class ImageDigestDoesNotMatchException(ECRPUBLICError):
 
 
 class ImageNotFoundException(ECRPUBLICError):
-    """The image requested doesn't exist in the specified repository."""
+    """The image requested doesn't exist in the specified repository. Check the image tag
+    or digest. To list the images in a repository, use `DescribeImages` or
+    `DescribeImageTags`, or for a premium repository that you're entitled to,
+    `DescribeEntitledImages` or `DescribeEntitledImageTags`.
+    """
+
     _ERROR_CODE = "ImageNotFoundException"
 
 
@@ -115,11 +165,19 @@ class LayersNotFoundException(ECRPUBLICError):
 
 class LimitExceededException(ECRPUBLICError):
     """The operation didn't succeed because it would have exceeded a service limit for your
-    account. For more information, see Amazon ECR Service Quotas in the Amazon Elastic
-    Container Registry User Guide.
+    account. For more information, see Amazon ECR Public service quotas in the Amazon
+    Elastic Container Registry Public User Guide.
     """
 
     _ERROR_CODE = "LimitExceededException"
+
+
+class PublisherReportNotFoundException(ECRPUBLICError):
+    """The specified publisher report can't be found. Check the report ID, and use
+    `ListPublisherReports` to list the available reports.
+    """
+
+    _ERROR_CODE = "PublisherReportNotFoundException"
 
 
 class ReferencedImagesNotFoundException(ECRPUBLICError):
@@ -133,18 +191,26 @@ class RegistryNotFoundException(ECRPUBLICError):
 
 
 class RepositoryAlreadyExistsException(ECRPUBLICError):
-    """The specified repository already exists in the specified registry."""
+    """The specified repository already exists in the specified registry. Choose a
+    different repository name, or use the existing repository.
+    """
+
     _ERROR_CODE = "RepositoryAlreadyExistsException"
 
 
 class RepositoryCatalogDataNotFoundException(ECRPUBLICError):
-    """The repository catalog data doesn't exist."""
+    """The repository catalog data doesn't exist. Use `PutRepositoryCatalogData` or
+    `PutPremiumRepositoryCatalogData` to set the catalog data for the repository.
+    """
+
     _ERROR_CODE = "RepositoryCatalogDataNotFoundException"
 
 
 class RepositoryNotEmptyException(ECRPUBLICError):
-    """The specified repository contains images. To delete a repository that contains
-    images, you must force the deletion with the `force` parameter.
+    """The specified repository contains images. Remove the images from the repository,
+    then try again. For a free repository, you can also delete the repository and its
+    images with the `force` parameter of `DeleteRepository`. `DeletePremiumRepository`
+    doesn't support `force`.
     """
 
     _ERROR_CODE = "RepositoryNotEmptyException"
@@ -160,27 +226,39 @@ class RepositoryNotFoundException(ECRPUBLICError):
 
 class RepositoryPolicyNotFoundException(ECRPUBLICError):
     """The specified repository and registry combination doesn't have an associated
-    repository policy.
+    repository policy. Use `SetRepositoryPolicy` or `SetPremiumRepositoryPolicy` to set
+    a policy on the repository.
     """
 
     _ERROR_CODE = "RepositoryPolicyNotFoundException"
 
 
+class ScanNotFoundException(ECRPUBLICError):
+    """The specified image scan can't be found. Make sure that the image has been scanned."""
+    _ERROR_CODE = "ScanNotFoundException"
+
+
 class ServerException(ECRPUBLICError):
-    """These errors are usually caused by a server-side issue."""
+    """These errors are usually caused by a server-side issue. Retry the request. If it
+    continues to fail, contact Amazon Web Services Support.
+    """
+
     _ERROR_CODE = "ServerException"
 
 
 class TooManyTagsException(ECRPUBLICError):
-    """The list of tags on the repository is over the limit. The maximum number of tags
-    that can be applied to a repository is 50.
+    """The list of tags on the repository is over the limit. A repository can have up to 50
+    tags. Remove tags with `UntagResource`, or specify fewer tags, then try again.
     """
 
     _ERROR_CODE = "TooManyTagsException"
 
 
 class UnsupportedCommandException(ECRPUBLICError):
-    """The action isn't supported in this Region."""
+    """The action isn't supported in this Region. Check that the action is available in the
+    Amazon Web Services Region that you're using, and try again in a supported Region.
+    """
+
     _ERROR_CODE = "UnsupportedCommandException"
 
 
@@ -192,8 +270,21 @@ class UploadNotFoundException(ECRPUBLICError):
     _ERROR_CODE = "UploadNotFoundException"
 
 
+class ValidationException(ECRPUBLICError):
+    """There was an error validating the request. Check the request parameters and try
+    again.
+    """
+
+    _ERROR_CODE = "ValidationException"
+
+
 EXCEPTIONS: dict[str, type[ECRPUBLICError]] = {
+    "AssociationAlreadyExistsException": AssociationAlreadyExistsException,
+    "AssociationNotFoundException": AssociationNotFoundException,
+    "ConflictException": ConflictException,
+    "DeletionNotAllowedException": DeletionNotAllowedException,
     "EmptyUploadException": EmptyUploadException,
+    "EntitlementNotFoundException": EntitlementNotFoundException,
     "ImageAlreadyExistsException": ImageAlreadyExistsException,
     "ImageDigestDoesNotMatchException": ImageDigestDoesNotMatchException,
     "ImageNotFoundException": ImageNotFoundException,
@@ -206,6 +297,7 @@ EXCEPTIONS: dict[str, type[ECRPUBLICError]] = {
     "LayerPartTooSmallException": LayerPartTooSmallException,
     "LayersNotFoundException": LayersNotFoundException,
     "LimitExceededException": LimitExceededException,
+    "PublisherReportNotFoundException": PublisherReportNotFoundException,
     "ReferencedImagesNotFoundException": ReferencedImagesNotFoundException,
     "RegistryNotFoundException": RegistryNotFoundException,
     "RepositoryAlreadyExistsException": RepositoryAlreadyExistsException,
@@ -213,8 +305,10 @@ EXCEPTIONS: dict[str, type[ECRPUBLICError]] = {
     "RepositoryNotEmptyException": RepositoryNotEmptyException,
     "RepositoryNotFoundException": RepositoryNotFoundException,
     "RepositoryPolicyNotFoundException": RepositoryPolicyNotFoundException,
+    "ScanNotFoundException": ScanNotFoundException,
     "ServerException": ServerException,
     "TooManyTagsException": TooManyTagsException,
     "UnsupportedCommandException": UnsupportedCommandException,
     "UploadNotFoundException": UploadNotFoundException,
+    "ValidationException": ValidationException,
 }
