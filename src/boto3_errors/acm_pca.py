@@ -21,6 +21,19 @@ class ConcurrentModificationException(ACMPCAError):
     _ERROR_CODE = "ConcurrentModificationException"
 
 
+class ConflictException(ACMPCAError):
+    """The request was rejected because it conflicts with the current state of the
+    specified resource.
+    """
+
+    _ERROR_CODE = "ConflictException"
+
+    @property
+    def resource_id(self) -> str | None:
+        """The identifier of the resource involved in the conflict."""
+        return self.response.get("resourceId")
+
+
 class InvalidArgsException(ACMPCAError):
     """One or more of the specified arguments was not valid."""
     _ERROR_CODE = "InvalidArgsException"
@@ -112,6 +125,14 @@ class RequestInProgressException(ACMPCAError):
     _ERROR_CODE = "RequestInProgressException"
 
 
+class ResourceInUseException(ACMPCAError):
+    """The requested resource can not be deleted or modified because it is currently in
+    use.
+    """
+
+    _ERROR_CODE = "ResourceInUseException"
+
+
 class ResourceNotFoundException(ACMPCAError):
     """A resource such as a private CA, S3 bucket, certificate, audit report, or policy
     cannot be found.
@@ -131,6 +152,7 @@ class TooManyTagsException(ACMPCAError):
 EXCEPTIONS: dict[str, type[ACMPCAError]] = {
     "CertificateMismatchException": CertificateMismatchException,
     "ConcurrentModificationException": ConcurrentModificationException,
+    "ConflictException": ConflictException,
     "InvalidArgsException": InvalidArgsException,
     "InvalidArnException": InvalidArnException,
     "InvalidNextTokenException": InvalidNextTokenException,
@@ -146,6 +168,7 @@ EXCEPTIONS: dict[str, type[ACMPCAError]] = {
     "RequestAlreadyProcessedException": RequestAlreadyProcessedException,
     "RequestFailedException": RequestFailedException,
     "RequestInProgressException": RequestInProgressException,
+    "ResourceInUseException": ResourceInUseException,
     "ResourceNotFoundException": ResourceNotFoundException,
     "TooManyTagsException": TooManyTagsException,
 }

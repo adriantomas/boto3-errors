@@ -12,6 +12,17 @@ class AccessDeniedException(NetworkManagerError):
     """You do not have sufficient access to perform this action."""
     _ERROR_CODE = "AccessDeniedException"
 
+    @property
+    def reason_code(self) -> str | None:
+        """A prerequisite that you must complete before you retry the request. Only the
+        network scope operations return this value. Branch on this value rather than on
+        `Message`. These are the same codes that a network scope and a network scope
+        principal carry in `StateReason`, so a prerequisite that is missing when you
+        make the request and one that is found to be missing later are reported the same
+        way.
+        """
+        return self.response.get("ReasonCode")
+
 
 class ConflictException(NetworkManagerError):
     """There was a conflict processing the request. Updating or deleting the resource can
@@ -127,6 +138,17 @@ class ValidationException(NetworkManagerError):
     def reason(self) -> str | None:
         """The reason for the error."""
         return self.response.get("Reason")
+
+    @property
+    def reason_code(self) -> str | None:
+        """A prerequisite that you must complete before you retry the request. Only the
+        network scope operations return this value. Branch on this value rather than on
+        `Message`. These are the same codes that a network scope and a network scope
+        principal carry in `StateReason`, so a prerequisite that is missing when you
+        make the request and one that is found to be missing later are reported the same
+        way.
+        """
+        return self.response.get("ReasonCode")
 
 
 EXCEPTIONS: dict[str, type[NetworkManagerError]] = {

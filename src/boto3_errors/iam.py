@@ -202,6 +202,15 @@ class OpenIdIdpCommunicationErrorException(IAMError):
     _ERROR_CODE = "OpenIdIdpCommunicationError"
 
 
+class OrganizationLevelResourcesExistException(IAMError):
+    """The request was rejected because your organization still has organization-level
+    resources. Delete them before you disable organization-level resources for your
+    organization.
+    """
+
+    _ERROR_CODE = "OrganizationLevelResourcesExistException"
+
+
 class OrganizationNotFoundException(IAMError):
     """The request was rejected because no organization is associated with your account."""
     _ERROR_CODE = "OrganizationNotFoundException"
@@ -329,6 +338,7 @@ EXCEPTIONS: dict[str, type[IAMError]] = {
     "NameConflict": NameConflictException,
     "NoSuchEntity": NoSuchEntityException,
     "OpenIdIdpCommunicationError": OpenIdIdpCommunicationErrorException,
+    "OrganizationLevelResourcesExistException": OrganizationLevelResourcesExistException,
     "OrganizationNotFoundException": OrganizationNotFoundException,
     "OrganizationNotInAllFeaturesModeException": OrganizationNotInAllFeaturesModeException,
     "PasswordPolicyViolation": PasswordPolicyViolationException,

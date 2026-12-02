@@ -36,6 +36,14 @@ class MetadataException(AthenaError):
     _ERROR_CODE = "MetadataException"
 
 
+class RangeNotSatisfiableException(AthenaError):
+    """The byte range specified in the `Range` header cannot be satisfied for the query
+    result. Returned with HTTP status code 416.
+    """
+
+    _ERROR_CODE = "RangeNotSatisfiableException"
+
+
 class ResourceNotFoundException(AthenaError):
     """A resource, such as a workgroup, was not found."""
     _ERROR_CODE = "ResourceNotFoundException"
@@ -64,6 +72,7 @@ EXCEPTIONS: dict[str, type[AthenaError]] = {
     "InternalServerException": InternalServerException,
     "InvalidRequestException": InvalidRequestException,
     "MetadataException": MetadataException,
+    "RangeNotSatisfiableException": RangeNotSatisfiableException,
     "ResourceNotFoundException": ResourceNotFoundException,
     "SessionAlreadyExistsException": SessionAlreadyExistsException,
     "TooManyRequestsException": TooManyRequestsException,
