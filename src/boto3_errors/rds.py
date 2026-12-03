@@ -46,6 +46,24 @@ class BlueGreenDeploymentNotFoundFault(RDSError):
     _ERROR_CODE = "BlueGreenDeploymentNotFoundFault"
 
 
+class BranchAlreadyExistsFault(RDSError):
+    """The DB cluster already has a branch with the specified name."""
+    _ERROR_CODE = "BranchAlreadyExists"
+
+
+class BranchNotFoundFault(RDSError):
+    """The specified branch doesn't exist."""
+    _ERROR_CODE = "BranchNotFound"
+
+
+class BranchQuotaExceededFault(RDSError):
+    """You can't create the branch because the quota for branches of the DB cluster, or for
+    branches of the account, has been reached.
+    """
+
+    _ERROR_CODE = "BranchQuotaExceeded"
+
+
 class CertificateNotFoundFault(RDSError):
     """`CertificateIdentifier` doesn't refer to an existing certificate."""
     _ERROR_CODE = "CertificateNotFound"
@@ -139,6 +157,66 @@ class DBClusterEndpointQuotaExceededFault(RDSError):
     _ERROR_CODE = "DBClusterEndpointQuotaExceededFault"
 
 
+class DBClusterGroupAlreadyExistsFault(RDSError):
+    """The specified DB cluster group identifier is already in use in your Amazon Web
+    Services account in the current Amazon Web Services Region. Specify a different
+    identifier.
+    """
+
+    _ERROR_CODE = "DBClusterGroupAlreadyExists"
+
+
+class DBClusterGroupAutomatedBackupNotFoundFault(RDSError):
+    """The specified automated backup of the DB cluster group wasn't found. Verify that the
+    DB cluster group identifier or resource ID is correct.
+    """
+
+    _ERROR_CODE = "DBClusterGroupAutomatedBackupNotFound"
+
+
+class DBClusterGroupMemberQuotaExceededFault(RDSError):
+    """The DB cluster group already has the maximum number of member DB clusters."""
+    _ERROR_CODE = "DBClusterGroupMemberQuotaExceeded"
+
+
+class DBClusterGroupNotFoundFault(RDSError):
+    """The specified DB cluster group wasn't found. Verify that the DB cluster group
+    identifier is correct.
+    """
+
+    _ERROR_CODE = "DBClusterGroupNotFound"
+
+
+class DBClusterGroupQuotaExceededFault(RDSError):
+    """The request would result in you exceeding the allowed number of DB cluster groups.
+    Delete DB cluster groups that you no longer need, or request a quota increase.
+    """
+
+    _ERROR_CODE = "DBClusterGroupQuotaExceeded"
+
+
+class DBClusterGroupSnapshotAlreadyExistsFault(RDSError):
+    """A DB cluster group snapshot with the specified identifier already exists."""
+    _ERROR_CODE = "DBClusterGroupSnapshotAlreadyExists"
+
+
+class DBClusterGroupSnapshotNotFoundFault(RDSError):
+    """The specified DB cluster group snapshot wasn't found. Verify that the DB cluster
+    group snapshot identifier is correct.
+    """
+
+    _ERROR_CODE = "DBClusterGroupSnapshotNotFound"
+
+
+class DBClusterGroupSnapshotQuotaExceededFault(RDSError):
+    """The request would result in you exceeding the allowed number of DB cluster group
+    snapshots. Delete DB cluster group snapshots that you no longer need, or request a
+    quota increase.
+    """
+
+    _ERROR_CODE = "DBClusterGroupSnapshotQuotaExceeded"
+
+
 class DBClusterNotFoundFault(RDSError):
     """`DBClusterIdentifier` doesn't refer to an existing DB cluster."""
     _ERROR_CODE = "DBClusterNotFoundFault"
@@ -187,6 +265,11 @@ class DBClusterRoleQuotaExceededFault(RDSError):
 class DBClusterSnapshotAlreadyExistsFault(RDSError):
     """The user already has a DB cluster snapshot with the given identifier."""
     _ERROR_CODE = "DBClusterSnapshotAlreadyExistsFault"
+
+
+class DBClusterSnapshotDataGroupNotFoundFault(RDSError):
+    """Amazon RDS couldn't find the specified data group in the DB cluster snapshot."""
+    _ERROR_CODE = "DBClusterSnapshotDataGroupNotFoundFault"
 
 
 class DBClusterSnapshotNotFoundFault(RDSError):
@@ -437,6 +520,59 @@ class DBUpgradeDependencyFailureFault(RDSError):
     _ERROR_CODE = "DBUpgradeDependencyFailure"
 
 
+class DataGroupEndpointAlreadyExistsFault(RDSError):
+    """The specified data group endpoint name is already in use in your Amazon Web Services
+    account in the current Amazon Web Services Region. Specify a different name.
+    """
+
+    _ERROR_CODE = "DataGroupEndpointAlreadyExistsFault"
+
+
+class DataGroupEndpointNameRequiredFault(RDSError):
+    """You must specify `DataGroupEndpointName` when you enable the data group endpoint."""
+    _ERROR_CODE = "DataGroupEndpointNameRequiredFault"
+
+
+class DataGroupEndpointQuotaExceededFault(RDSError):
+    """The request would result in you exceeding the allowed number of data group
+    endpoints.
+    """
+
+    _ERROR_CODE = "DataGroupEndpointQuotaExceededFault"
+
+
+class DataGroupNameInUseFault(RDSError):
+    """The specified data group name is already in use on the DB cluster. For a move, the
+    name is in use on the target DB cluster.
+    """
+
+    _ERROR_CODE = "DataGroupNameInUseFault"
+
+
+class DataGroupNotFoundFault(RDSError):
+    """Amazon RDS couldn't find the specified data group. Verify that the data group
+    identifier is correct.
+    """
+
+    _ERROR_CODE = "DataGroupNotFoundFault"
+
+
+class DataGroupQuotaExceededFault(RDSError):
+    """The DB cluster already has the maximum number of data groups. For a move, the target
+    DB cluster already has the maximum number of data groups.
+    """
+
+    _ERROR_CODE = "DataGroupQuotaExceededFault"
+
+
+class DataGroupRestoreWindowNotFoundFault(RDSError):
+    """Amazon RDS didn't find a restore window for the specified data group or automated
+    backup. If you specified `RestoreToTime`, no restore window contains that time.
+    """
+
+    _ERROR_CODE = "DataGroupRestoreWindowNotFoundFault"
+
+
 class DomainNotFoundFault(RDSError):
     """`Domain` doesn't refer to an existing Active Directory domain."""
     _ERROR_CODE = "DomainNotFoundFault"
@@ -508,6 +644,11 @@ class InsufficientAvailableIPsInSubnetFault(RDSError):
     _ERROR_CODE = "InsufficientAvailableIPsInSubnetFault"
 
 
+class InsufficientCapacityFault(RDSError):
+    """There isn't enough capacity to create the branch. Try again later."""
+    _ERROR_CODE = "InsufficientCapacity"
+
+
 class InsufficientDBClusterCapacityFault(RDSError):
     """The DB cluster doesn't have enough capacity for the current operation."""
     _ERROR_CODE = "InsufficientDBClusterCapacityFault"
@@ -559,6 +700,19 @@ class InvalidBlueGreenDeploymentStateFault(RDSError):
     _ERROR_CODE = "InvalidBlueGreenDeploymentStateFault"
 
 
+class InvalidBranchSourceFault(RDSError):
+    """You can't create a branch from the specified source because its configuration
+    doesn't support branches.
+    """
+
+    _ERROR_CODE = "InvalidBranchSource"
+
+
+class InvalidBranchStateFault(RDSError):
+    """The branch isn't in a valid state for the operation."""
+    _ERROR_CODE = "InvalidBranchState"
+
+
 class InvalidCustomDBEngineVersionStateFault(RDSError):
     """You can't delete the CEV."""
     _ERROR_CODE = "InvalidCustomDBEngineVersionStateFault"
@@ -591,6 +745,21 @@ class InvalidDBClusterEndpointStateFault(RDSError):
     """
 
     _ERROR_CODE = "InvalidDBClusterEndpointStateFault"
+
+
+class InvalidDBClusterGroupAutomatedBackupStateFault(RDSError):
+    """The automated backup of the DB cluster group isn't in a valid state."""
+    _ERROR_CODE = "InvalidDBClusterGroupAutomatedBackupState"
+
+
+class InvalidDBClusterGroupSnapshotStateFault(RDSError):
+    """The DB cluster group snapshot isn't in a valid state."""
+    _ERROR_CODE = "InvalidDBClusterGroupSnapshotState"
+
+
+class InvalidDBClusterGroupStateFault(RDSError):
+    """The DB cluster group isn't in a valid state."""
+    _ERROR_CODE = "InvalidDBClusterGroupState"
 
 
 class InvalidDBClusterSnapshotStateFault(RDSError):
@@ -669,6 +838,14 @@ class InvalidDBSubnetGroupStateFault(RDSError):
 class InvalidDBSubnetStateFault(RDSError):
     """The DB subnet isn't in the available state."""
     _ERROR_CODE = "InvalidDBSubnetStateFault"
+
+
+class InvalidDataGroupStateFault(RDSError):
+    """The data group isn't in a valid state for the requested operation. Wait until the
+    data group is in a valid state and try again.
+    """
+
+    _ERROR_CODE = "InvalidDataGroupStateFault"
 
 
 class InvalidEventSubscriptionStateFault(RDSError):
@@ -944,6 +1121,9 @@ EXCEPTIONS: dict[str, type[RDSError]] = {
     "BackupPolicyNotFoundFault": BackupPolicyNotFoundFault,
     "BlueGreenDeploymentAlreadyExistsFault": BlueGreenDeploymentAlreadyExistsFault,
     "BlueGreenDeploymentNotFoundFault": BlueGreenDeploymentNotFoundFault,
+    "BranchAlreadyExists": BranchAlreadyExistsFault,
+    "BranchNotFound": BranchNotFoundFault,
+    "BranchQuotaExceeded": BranchQuotaExceededFault,
     "CertificateNotFound": CertificateNotFoundFault,
     "CreateCustomDBEngineVersionFault": CreateCustomDBEngineVersionFault,
     "CustomAvailabilityZoneNotFound": CustomAvailabilityZoneNotFoundFault,
@@ -960,6 +1140,14 @@ EXCEPTIONS: dict[str, type[RDSError]] = {
     "DBClusterEndpointAlreadyExistsFault": DBClusterEndpointAlreadyExistsFault,
     "DBClusterEndpointNotFoundFault": DBClusterEndpointNotFoundFault,
     "DBClusterEndpointQuotaExceededFault": DBClusterEndpointQuotaExceededFault,
+    "DBClusterGroupAlreadyExists": DBClusterGroupAlreadyExistsFault,
+    "DBClusterGroupAutomatedBackupNotFound": DBClusterGroupAutomatedBackupNotFoundFault,
+    "DBClusterGroupMemberQuotaExceeded": DBClusterGroupMemberQuotaExceededFault,
+    "DBClusterGroupNotFound": DBClusterGroupNotFoundFault,
+    "DBClusterGroupQuotaExceeded": DBClusterGroupQuotaExceededFault,
+    "DBClusterGroupSnapshotAlreadyExists": DBClusterGroupSnapshotAlreadyExistsFault,
+    "DBClusterGroupSnapshotNotFound": DBClusterGroupSnapshotNotFoundFault,
+    "DBClusterGroupSnapshotQuotaExceeded": DBClusterGroupSnapshotQuotaExceededFault,
     "DBClusterNotFoundFault": DBClusterNotFoundFault,
     "DBClusterParameterGroupNotFound": DBClusterParameterGroupNotFoundFault,
     "DBClusterQuotaExceededFault": DBClusterQuotaExceededFault,
@@ -967,6 +1155,7 @@ EXCEPTIONS: dict[str, type[RDSError]] = {
     "DBClusterRoleNotFound": DBClusterRoleNotFoundFault,
     "DBClusterRoleQuotaExceeded": DBClusterRoleQuotaExceededFault,
     "DBClusterSnapshotAlreadyExistsFault": DBClusterSnapshotAlreadyExistsFault,
+    "DBClusterSnapshotDataGroupNotFoundFault": DBClusterSnapshotDataGroupNotFoundFault,
     "DBClusterSnapshotNotFoundFault": DBClusterSnapshotNotFoundFault,
     "DBInstanceAlreadyExists": DBInstanceAlreadyExistsFault,
     "DBInstanceAutomatedBackupNotFound": DBInstanceAutomatedBackupNotFoundFault,
@@ -1005,6 +1194,13 @@ EXCEPTIONS: dict[str, type[RDSError]] = {
     "DBSubnetGroupQuotaExceeded": DBSubnetGroupQuotaExceededFault,
     "DBSubnetQuotaExceededFault": DBSubnetQuotaExceededFault,
     "DBUpgradeDependencyFailure": DBUpgradeDependencyFailureFault,
+    "DataGroupEndpointAlreadyExistsFault": DataGroupEndpointAlreadyExistsFault,
+    "DataGroupEndpointNameRequiredFault": DataGroupEndpointNameRequiredFault,
+    "DataGroupEndpointQuotaExceededFault": DataGroupEndpointQuotaExceededFault,
+    "DataGroupNameInUseFault": DataGroupNameInUseFault,
+    "DataGroupNotFoundFault": DataGroupNotFoundFault,
+    "DataGroupQuotaExceededFault": DataGroupQuotaExceededFault,
+    "DataGroupRestoreWindowNotFoundFault": DataGroupRestoreWindowNotFoundFault,
     "DomainNotFoundFault": DomainNotFoundFault,
     "Ec2ImagePropertiesNotSupportedFault": Ec2ImagePropertiesNotSupportedFault,
     "EventSubscriptionQuotaExceeded": EventSubscriptionQuotaExceededFault,
@@ -1017,6 +1213,7 @@ EXCEPTIONS: dict[str, type[RDSError]] = {
     "IamRoleNotFound": IamRoleNotFoundFault,
     "InstanceQuotaExceeded": InstanceQuotaExceededFault,
     "InsufficientAvailableIPsInSubnetFault": InsufficientAvailableIPsInSubnetFault,
+    "InsufficientCapacity": InsufficientCapacityFault,
     "InsufficientDBClusterCapacityFault": InsufficientDBClusterCapacityFault,
     "InsufficientDBInstanceCapacity": InsufficientDBInstanceCapacityFault,
     "InsufficientStorageClusterCapacity": InsufficientStorageClusterCapacityFault,
@@ -1025,11 +1222,16 @@ EXCEPTIONS: dict[str, type[RDSError]] = {
     "IntegrationNotFoundFault": IntegrationNotFoundFault,
     "IntegrationQuotaExceededFault": IntegrationQuotaExceededFault,
     "InvalidBlueGreenDeploymentStateFault": InvalidBlueGreenDeploymentStateFault,
+    "InvalidBranchSource": InvalidBranchSourceFault,
+    "InvalidBranchState": InvalidBranchStateFault,
     "InvalidCustomDBEngineVersionStateFault": InvalidCustomDBEngineVersionStateFault,
     "InvalidDBCapacityReservationState": InvalidDBCapacityReservationStateFault,
     "InvalidDBClusterAutomatedBackupStateFault": InvalidDBClusterAutomatedBackupStateFault,
     "InvalidDBClusterCapacityFault": InvalidDBClusterCapacityFault,
     "InvalidDBClusterEndpointStateFault": InvalidDBClusterEndpointStateFault,
+    "InvalidDBClusterGroupAutomatedBackupState": InvalidDBClusterGroupAutomatedBackupStateFault,
+    "InvalidDBClusterGroupSnapshotState": InvalidDBClusterGroupSnapshotStateFault,
+    "InvalidDBClusterGroupState": InvalidDBClusterGroupStateFault,
     "InvalidDBClusterSnapshotStateFault": InvalidDBClusterSnapshotStateFault,
     "InvalidDBClusterStateFault": InvalidDBClusterStateFault,
     "InvalidDBInstanceAutomatedBackupState": InvalidDBInstanceAutomatedBackupStateFault,
@@ -1043,6 +1245,7 @@ EXCEPTIONS: dict[str, type[RDSError]] = {
     "InvalidDBSubnetGroupFault": InvalidDBSubnetGroupFault,
     "InvalidDBSubnetGroupStateFault": InvalidDBSubnetGroupStateFault,
     "InvalidDBSubnetStateFault": InvalidDBSubnetStateFault,
+    "InvalidDataGroupStateFault": InvalidDataGroupStateFault,
     "InvalidEventSubscriptionState": InvalidEventSubscriptionStateFault,
     "InvalidExportOnly": InvalidExportOnlyFault,
     "InvalidExportSourceState": InvalidExportSourceStateFault,
