@@ -18,6 +18,21 @@ class BadRequestException(CustomerProfilesError):
     _ERROR_CODE = "BadRequestException"
 
 
+class ConflictException(CustomerProfilesError):
+    """The request conflicts with the current state of the resource."""
+    _ERROR_CODE = "ConflictException"
+
+    @property
+    def resource_id(self) -> str | None:
+        """The identifier of the resource that caused the conflict, if available."""
+        return self.response.get("ResourceId")
+
+    @property
+    def resource_type(self) -> str | None:
+        """The type of the resource that caused the conflict, if available."""
+        return self.response.get("ResourceType")
+
+
 class InternalServerException(CustomerProfilesError):
     """An internal service error occurred."""
     _ERROR_CODE = "InternalServerException"
@@ -36,6 +51,7 @@ class ThrottlingException(CustomerProfilesError):
 EXCEPTIONS: dict[str, type[CustomerProfilesError]] = {
     "AccessDeniedException": AccessDeniedException,
     "BadRequestException": BadRequestException,
+    "ConflictException": ConflictException,
     "InternalServerException": InternalServerException,
     "ResourceNotFoundException": ResourceNotFoundException,
     "ThrottlingException": ThrottlingException,
