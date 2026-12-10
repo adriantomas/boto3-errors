@@ -13,6 +13,12 @@ class AccessDeniedException(SecurityIRError):
 
 
 class ConflictException(SecurityIRError):
+    """Returned when there is a conflict with the current state of the resource.
+
+    For UpdateResolverType, this error may occur when attempting to change an AWS-
+    supported case to Self-managed, which is not supported.
+    """
+
     _ERROR_CODE = "ConflictException"
 
     @property
@@ -91,6 +97,12 @@ class ThrottlingException(SecurityIRError):
 
 
 class ValidationException(SecurityIRError):
+    """Returned when the request contains invalid parameters.
+
+    For UpdateResolverType, this error may occur when attempting an unsupported resolver
+    type transition.
+    """
+
     _ERROR_CODE = "ValidationException"
 
     @property

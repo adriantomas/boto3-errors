@@ -43,6 +43,21 @@ class ValidationException(MailManagerError):
     """The request validation has failed. For details, see the accompanying error message."""
     _ERROR_CODE = "ValidationException"
 
+    @property
+    def reason(self) -> str | None:
+        """The reason that the validation failed. This field is present only when the
+        failure has a specific reason. Valid values:
+
+        - `SECRET_NOT_FOUND` – The secret with the specified Amazon Resource Name (ARN)
+          does not exist, or it is in a different Region.
+        - `CANNOT_ACCESS_SECRET` – The resource policy of the secret does not allow
+          access to the secret.
+        - `CANNOT_DECRYPT_SECRET` – The KMS key of the secret cannot decrypt the secret.
+        - `SECRET_HAS_INCORRECT_FORMAT` – The content of the secret is in a format that
+          Amazon SES does not understand.
+        """
+        return self.response.get("Reason")
+
 
 EXCEPTIONS: dict[str, type[MailManagerError]] = {
     "AccessDeniedException": AccessDeniedException,
