@@ -202,6 +202,22 @@ class TypeNotFoundException(CloudFormationError):
     _ERROR_CODE = "TypeNotFoundException"
 
 
+class TypePolicyNotFoundException(CloudFormationError):
+    """The specified resource type doesn't have a type policy. To create one, use
+    PutTypePolicy.
+    """
+
+    _ERROR_CODE = "TypePolicyNotFoundException"
+
+
+class ValidationException(CloudFormationError):
+    """The request isn't valid. For example, the type policy document doesn't meet the
+    requirements for PutTypePolicy.
+    """
+
+    _ERROR_CODE = "ValidationException"
+
+
 EXCEPTIONS: dict[str, type[CloudFormationError]] = {
     "AlreadyExistsException": AlreadyExistsException,
     "CFNRegistryException": CFNRegistryException,
@@ -232,4 +248,6 @@ EXCEPTIONS: dict[str, type[CloudFormationError]] = {
     "TokenAlreadyExistsException": TokenAlreadyExistsException,
     "TypeConfigurationNotFoundException": TypeConfigurationNotFoundException,
     "TypeNotFoundException": TypeNotFoundException,
+    "TypePolicyNotFoundException": TypePolicyNotFoundException,
+    "ValidationException": ValidationException,
 }
