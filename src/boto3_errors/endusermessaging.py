@@ -62,17 +62,17 @@ class ThrottlingException(EndUserMessagingError):
 
 
 class ValidationException(EndUserMessagingError):
-    """A standard error for input validation failures. This should be thrown by services
-    when a member of the input structure falls outside of the modeled or documented
-    constraints.
+    """The input fails to satisfy the constraints specified by the service. Check your
+    request parameters and retry the request.
     """
 
     _ERROR_CODE = "ValidationException"
 
     @property
     def field_list(self) -> list[Any] | None:
-        """A list of specific failures encountered while validating the input. A member can
-        appear in this list more than once if it failed to satisfy multiple constraints.
+        """A list of the specific failures that were found while validating the input. A
+        member can appear in the list more than once if it failed to satisfy multiple
+        constraints.
         """
         return self.response.get("fieldList")
 
