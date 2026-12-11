@@ -16,6 +16,11 @@ class AccessDeniedException(InterconnectError):
     _ERROR_CODE = "AccessDeniedException"
 
 
+class ConflictException(InterconnectError):
+    """The request was denied due to a conflict."""
+    _ERROR_CODE = "ConflictException"
+
+
 class InterconnectClientException(InterconnectError):
     """The request was denied due to incorrect client supplied parameters."""
     _ERROR_CODE = "InterconnectClientException"
@@ -51,6 +56,7 @@ class ThrottlingException(InterconnectError):
 
 EXCEPTIONS: dict[str, type[InterconnectError]] = {
     "AccessDeniedException": AccessDeniedException,
+    "ConflictException": ConflictException,
     "InterconnectClientException": InterconnectClientException,
     "InterconnectServerException": InterconnectServerException,
     "InterconnectValidationException": InterconnectValidationException,
