@@ -66,8 +66,8 @@ class OperationNotPermittedException(AppStreamError):
 
 
 class RequestLimitExceededException(AppStreamError):
-    """WorkSpaces Applications can’t process the request right now because the Describe
-    calls from your AWS account are being throttled by Amazon EC2. Try again later.
+    """WorkSpaces Applications can't process the request right now because this operation
+    is being throttled. Try again later.
     """
 
     _ERROR_CODE = "RequestLimitExceededException"
