@@ -36,6 +36,15 @@ class ConflictException(SESv2Error):
     _ERROR_CODE = "ConflictException"
 
 
+class DnsSetupNotSupportedException(SESv2Error):
+    """The DNS provider of the domain doesn't support automatic setup. This can happen
+    because Amazon SES couldn't identify a provider that offers automatic setup for the
+    domain, or the provider it found isn't one Amazon SES supports.
+    """
+
+    _ERROR_CODE = "DnsSetupNotSupportedException"
+
+
 class InternalServiceErrorException(SESv2Error):
     """The request couldn't be processed because an error occurred with the Amazon SES API
     v2.
@@ -88,6 +97,7 @@ EXCEPTIONS: dict[str, type[SESv2Error]] = {
     "BadRequestException": BadRequestException,
     "ConcurrentModificationException": ConcurrentModificationException,
     "ConflictException": ConflictException,
+    "DnsSetupNotSupportedException": DnsSetupNotSupportedException,
     "InternalServiceErrorException": InternalServiceErrorException,
     "InvalidNextTokenException": InvalidNextTokenException,
     "LimitExceededException": LimitExceededException,
